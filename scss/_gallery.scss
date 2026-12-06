@@ -4,13 +4,16 @@
   position: relative;
 }
 
-.gallery__main {
-  display: block;
-  width: 100%;
-  cursor: default;
+// Desktop only: a button laid over the image opens the lightbox. Hidden
+// (and so out of the tab order) on smaller screens, which have no lightbox.
+.gallery__open {
+  display: none;
 
   @media (min-width: $desktop) {
-    cursor: pointer;
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: $radius-lg;
   }
 }
 

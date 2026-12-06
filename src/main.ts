@@ -1,6 +1,20 @@
 import { createGallery } from "./gallery.js";
+import { initLightbox } from "./lightbox.js";
 
-const galleryRoot = document.querySelector<HTMLElement>("[data-gallery]");
-if (!galleryRoot) throw new Error("[data-gallery] not found");
+function requireElement<T extends Element>(selector: string): T {
+  const element = document.querySelector<T>(selector);
+  if (!element) throw new Error(`${selector} not found`);
+  return element;
+}
 
-createGallery(galleryRoot);
+const desktop = window.matchMedia("(min-width: 64em)");
+const lightboxDialog = requireElement<HTMLDialogElement>("[data-lightbox]");
+const gallery = createGallery(requireElement<HTMLElement>("[data-gallery]"));
+
+initLightbox(
+  lightboxDialog,
+  requireElement<HTMLButtonElement>("[data-lightbox-open]"),
+  gallery,
+  createGallery(lightboxDialog),
+  desktop,
+);

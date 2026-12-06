@@ -80,15 +80,22 @@
     <main class="product">
       <section class="gallery" aria-label="Product images" data-gallery>
         <div class="gallery__stage">
-          <button class="gallery__main" type="button">
-            <img
-              class="gallery__image"
-              data-gallery-image
-              src="./images/image-product-1.jpg"
-              alt="Fall Limited Edition Sneakers, image 1 of 4"
-              width="1000"
-              height="1000"
-            />
+          <img
+            class="gallery__image"
+            data-gallery-image
+            src="./images/image-product-1.jpg"
+            alt="Fall Limited Edition Sneakers, image 1 of 4"
+            width="1000"
+            height="1000"
+          />
+          <button
+            class="gallery__open"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="lightbox"
+            data-lightbox-open
+          >
+            <span class="visually-hidden">Open image gallery</span>
           </button>
           <button
             class="gallery__arrow gallery__arrow--prev"
@@ -259,6 +266,149 @@
         </div>
       </section>
     </main>
+
+    <dialog
+      class="lightbox"
+      id="lightbox"
+      aria-label="Product image gallery"
+      data-lightbox
+    >
+      <form class="lightbox__close-form" method="dialog">
+        <button
+          class="lightbox__close"
+          type="submit"
+          aria-label="Close gallery"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 14 15"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="m11.596.782 2.122 2.122L9.12 7.499l4.597 4.597-2.122 2.122L7 9.62l-4.595 4.597-2.122-2.122L4.878 7.5.282 2.904 2.404.782l4.595 4.596L11.596.782Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </form>
+      <div class="gallery__stage lightbox__stage">
+        <img
+          class="gallery__image lightbox__image"
+          data-gallery-image
+          src="./images/image-product-1.jpg"
+          alt="Fall Limited Edition Sneakers, image 1 of 4"
+          width="1000"
+          height="1000"
+        />
+        <button
+          class="gallery__arrow lightbox__arrow gallery__arrow--prev"
+          data-gallery-prev
+          type="button"
+          aria-label="Previous image"
+        >
+          <svg
+            class="gallery__arrow-icon"
+            width="12"
+            height="18"
+            viewBox="0 0 12 18"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M11 1 3 9l8 8"
+              stroke="currentColor"
+              stroke-width="3"
+              fill="none"
+            />
+          </svg>
+        </button>
+        <button
+          class="gallery__arrow lightbox__arrow gallery__arrow--next"
+          data-gallery-next
+          type="button"
+          aria-label="Next image"
+        >
+          <svg
+            class="gallery__arrow-icon"
+            width="13"
+            height="18"
+            viewBox="0 0 13 18"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="m2 1 8 8-8 8"
+              stroke="currentColor"
+              stroke-width="3"
+              fill="none"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <p class="visually-hidden" aria-live="polite" data-gallery-status></p>
+      <ul class="gallery__thumbs lightbox__thumbs">
+        <li>
+          <button
+            class="gallery__thumb"
+            type="button"
+            data-gallery-thumb="./images/image-product-1.jpg"
+            aria-current="true"
+          >
+            <img
+              src="./images/image-product-1-thumbnail.jpg"
+              alt="Show image 1"
+              width="176"
+              height="176"
+            />
+          </button>
+        </li>
+        <li>
+          <button
+            class="gallery__thumb"
+            type="button"
+            data-gallery-thumb="./images/image-product-2.jpg"
+          >
+            <img
+              src="./images/image-product-2-thumbnail.jpg"
+              alt="Show image 2"
+              width="176"
+              height="176"
+            />
+          </button>
+        </li>
+        <li>
+          <button
+            class="gallery__thumb"
+            type="button"
+            data-gallery-thumb="./images/image-product-3.jpg"
+          >
+            <img
+              src="./images/image-product-3-thumbnail.jpg"
+              alt="Show image 3"
+              width="176"
+              height="176"
+            />
+          </button>
+        </li>
+        <li>
+          <button
+            class="gallery__thumb"
+            type="button"
+            data-gallery-thumb="./images/image-product-4.jpg"
+          >
+            <img
+              src="./images/image-product-4-thumbnail.jpg"
+              alt="Show image 4"
+              width="176"
+              height="176"
+            />
+          </button>
+        </li>
+      </ul>
+    </dialog>
 
     <footer class="attribution">
       Challenge by

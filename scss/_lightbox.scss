@@ -1,0 +1,71 @@
+@use "tokens" as *;
+
+// Desktop lightbox (Figma "Desktop - Lightbox"): close button, 550px image,
+// 56px arrows half over its edges, then the thumbnails. The image shrinks on
+// short windows so the whole box stays on screen.
+.lightbox {
+  --size: min(34.375rem, 100svh - 13rem);
+
+  width: var(--size);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 0.75);
+  }
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.lightbox__close-form {
+  align-self: flex-end;
+}
+
+.lightbox__close {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: $white;
+}
+
+.lightbox__stage {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.lightbox .lightbox__image {
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: $radius-lg;
+}
+
+.lightbox__arrow {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+
+  &.gallery__arrow--prev {
+    left: -1.75rem;
+  }
+
+  &.gallery__arrow--next {
+    right: -1.75rem;
+  }
+}
+
+.lightbox__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 5.5rem);
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
