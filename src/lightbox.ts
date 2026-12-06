@@ -15,10 +15,14 @@ export function initLightbox(
   opener.addEventListener("click", () => {
     lightbox.show(page.index, false);
     dialog.showModal();
+    opener.setAttribute("aria-expanded", "true");
   });
 
   // Keep the page on the image the user last looked at
-  dialog.addEventListener("close", () => page.show(lightbox.index, false));
+  dialog.addEventListener("close", () => {
+    page.show(lightbox.index, false);
+    opener.setAttribute("aria-expanded", "false");
+  });
 
   closeOnBackdropClick(dialog);
 }
