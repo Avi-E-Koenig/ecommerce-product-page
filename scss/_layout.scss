@@ -1,0 +1,37 @@
+@use "tokens" as *;
+
+// Mobile: full-bleed image, details 24px in from the edges.
+// Tablet: one 608px column (80px sides). Desktop: gallery 448 + details 445,
+// centred in the 1110px header width, 128px apart where there is room.
+.product {
+  flex-grow: 1;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  padding-bottom: 5.5rem;
+
+  @media (min-width: $tablet) {
+    width: min(100% - 10rem, 69.375rem);
+    margin-inline: auto;
+    padding-top: 3rem;
+    gap: 3rem;
+  }
+
+  @media (min-width: $desktop) {
+    grid-template-columns: minmax(0, 28rem) minmax(0, 27.8125rem);
+    justify-content: center;
+    align-items: center;
+    column-gap: clamp(2rem, 100% - 57rem, 8rem);
+    padding-top: 6rem;
+  }
+}
+
+.attribution {
+  padding: 1rem;
+  font-size: 0.6875rem;
+  text-align: center;
+
+  a {
+    color: hsl(228, 45%, 44%);
+  }
+}

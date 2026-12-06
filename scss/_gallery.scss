@@ -1,0 +1,103 @@
+@use "tokens" as *;
+
+.gallery__stage {
+  position: relative;
+}
+
+.gallery__main {
+  display: block;
+  width: 100%;
+  cursor: default;
+
+  @media (min-width: $desktop) {
+    cursor: pointer;
+  }
+}
+
+// Mobile 375×300 full bleed; tablet 608×290 rounded; desktop square 448.
+.gallery__image {
+  width: 100%;
+  height: 18.75rem;
+  object-fit: cover;
+
+  @media (min-width: $tablet) {
+    height: 18.125rem;
+    object-position: center 59%;
+    border-radius: $radius-lg;
+  }
+
+  @media (min-width: $desktop) {
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: $white;
+  color: $grey-950;
+
+  @media (min-width: $desktop) {
+    display: none;
+  }
+}
+
+.gallery__arrow--prev {
+  left: 1rem;
+
+  .gallery__arrow-icon {
+    margin-right: 0.1875rem;
+  }
+}
+
+.gallery__arrow--next {
+  right: 1rem;
+
+  .gallery__arrow-icon {
+    margin-left: 0.1875rem;
+  }
+}
+
+.gallery__thumbs {
+  display: none;
+
+  @media (min-width: $desktop) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+}
+
+.gallery__thumb {
+  display: block;
+  width: 100%;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  // Selected: orange ring and a pale overlay, as in the design.
+  &[aria-current="true"] {
+    position: relative;
+    outline: 2px solid $orange-500;
+    outline-offset: -2px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgb(255 255 255 / 0.75);
+    }
+  }
+}

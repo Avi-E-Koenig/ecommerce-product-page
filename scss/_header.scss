@@ -1,0 +1,77 @@
+@use "tokens" as *;
+
+// Mobile: 24px side padding, rule spans the full width.
+// Tablet and up: the rule sits inside the content column.
+.site-header {
+  padding: 1.1875rem 1.5rem 1.5rem; // 19px top, 24px under the row
+  border-bottom: 1px solid $grey-100;
+
+  @media (min-width: $tablet) {
+    width: min(100% - 10rem, 69.375rem); // 80px sides, max 1110px
+    margin-inline: auto;
+    padding: 1.75rem 0 2rem; // 28px top, 32px to the rule
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+}
+
+.site-header__logo {
+  margin-right: auto;
+
+  @media (min-width: $desktop) {
+    margin-right: 3.5rem; // 56px to the nav
+  }
+}
+
+// Desktop nav only; the mobile and tablet menu comes in its own commit.
+.site-nav {
+  display: none;
+
+  @media (min-width: $desktop) {
+    display: block;
+    margin-right: auto;
+  }
+}
+
+.site-nav__list {
+  display: flex;
+  gap: 2rem;
+}
+
+.site-nav__link {
+  font-size: 0.9375rem; // 15px
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  @media (min-width: $tablet) {
+    gap: 3rem;
+  }
+}
+
+.cart-toggle {
+  display: grid;
+  place-items: center;
+  color: $grey-500;
+}
+
+.avatar {
+  display: block;
+  border-radius: 50%;
+
+  img {
+    width: 1.5rem;
+    height: 1.5rem;
+
+    @media (min-width: $tablet) {
+      width: 3.125rem;
+      height: 3.125rem;
+    }
+  }
+}

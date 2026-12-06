@@ -1,0 +1,158 @@
+@use "tokens" as *;
+
+// Mobile gaps: 16 inside the copy, 32 between groups.
+// Tablet: 24 everywhere. Desktop: brand→title 24, then 32.
+.details {
+  display: flex;
+  flex-direction: column;
+  padding-inline: 1.5rem;
+
+  @media (min-width: $tablet) {
+    padding-inline: 0;
+  }
+}
+
+.details__brand {
+  font-size: 0.75rem;
+  font-weight: $bold;
+  line-height: normal;
+  letter-spacing: 0.154em; // 1.85px at 12, 2px at 13
+  text-transform: uppercase;
+
+  @media (min-width: $tablet) {
+    font-size: 0.8125rem;
+  }
+}
+
+.details__title {
+  margin-top: 1rem;
+  font-size: 1.75rem;
+  line-height: 1.1429; // 32px
+  color: $grey-950;
+
+  @media (min-width: $tablet) {
+    margin-top: 1.5rem;
+    font-size: 2.75rem;
+    line-height: 1.0909; // 48px
+  }
+}
+
+.details__text {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+
+  @media (min-width: $tablet) {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+  }
+
+  @media (min-width: $desktop) {
+    margin-top: 2rem;
+  }
+}
+
+// Mobile: price, badge, then the old price pushed right on one line.
+// Tablet and up: old price under the price, badge beside the price.
+.price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  margin-top: 2rem;
+  font-weight: $bold;
+
+  @media (min-width: $tablet) {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: start;
+    row-gap: 0.5rem;
+    column-gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: $desktop) {
+    column-gap: 1rem;
+    margin-top: 2rem;
+  }
+}
+
+.price__now {
+  font-size: 1.75rem;
+  line-height: 1.1429;
+  color: $grey-950;
+}
+
+.price__discount {
+  padding-inline: 0.5rem;
+  border-radius: 0.375rem;
+  background-color: $grey-950;
+  color: $white;
+}
+
+.price__was {
+  margin-left: auto;
+
+  @media (min-width: $tablet) {
+    grid-column: 1;
+    margin-left: 0;
+  }
+}
+
+// Mobile: stacked full width. Tablet: 298 + 8 + rest. Desktop: 157 + 16 + 272.
+.purchase {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: 18.625rem 1fr;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: $desktop) {
+    grid-template-columns: 9.8125rem 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+}
+
+.quantity {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  height: 3.5rem;
+  border-radius: $radius-md;
+  background-color: $grey-50;
+}
+
+.quantity__button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding-inline: 1.5rem;
+
+  @media (min-width: $desktop) {
+    padding-inline: 1rem;
+  }
+}
+
+.quantity__value {
+  font-weight: $bold;
+  color: $grey-950;
+  text-align: center;
+}
+
+.add-to-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 3.5rem;
+  border-radius: $radius-md;
+  background-color: $orange-500;
+  color: $grey-950;
+  font-weight: $bold;
+  box-shadow: 0 1.25rem 1.5625rem rgb(255 126 27 / 0.25);
+}

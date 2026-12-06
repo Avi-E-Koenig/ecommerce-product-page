@@ -1,0 +1,18 @@
+// Design tokens from the Figma variables (style-guide.md names in comments)
+$orange-500: #ff7e1b; // orange
+$grey-950: #1d2026; // very dark blue
+$grey-500: #69707d; // dark grayish blue
+$grey-100: #e4e9f2; // divider
+$grey-50: #f6f8fd; // light grayish blue
+$white: #fff;
+$black: #000;
+
+$font: "Kumbh Sans", sans-serif;
+$regular: 400;
+$bold: 700;
+
+$radius-lg: 0.9375rem; // 15px, product image
+$radius-md: 0.625rem; // 10px, thumbnails and buttons
+
+$tablet: 48em; // 768px: Figma tablet frame, content 608px wide
+$desktop: 64em; // 1024px: gallery and details side by side
