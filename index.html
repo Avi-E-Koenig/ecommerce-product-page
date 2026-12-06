@@ -22,6 +22,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="./build/css/main.css" />
+    <script type="module" src="./build/js/main.js"></script>
 
     <title>Frontend Mentor | E-commerce product page</title>
   </head>
@@ -77,11 +78,12 @@
     </header>
 
     <main class="product">
-      <section class="gallery" aria-label="Product images">
+      <section class="gallery" aria-label="Product images" data-gallery>
         <div class="gallery__stage">
           <button class="gallery__main" type="button">
             <img
               class="gallery__image"
+              data-gallery-image
               src="./images/image-product-1.jpg"
               alt="Fall Limited Edition Sneakers, image 1 of 4"
               width="1000"
@@ -90,6 +92,7 @@
           </button>
           <button
             class="gallery__arrow gallery__arrow--prev"
+            data-gallery-prev
             type="button"
             aria-label="Previous image"
           >
@@ -111,6 +114,7 @@
           </button>
           <button
             class="gallery__arrow gallery__arrow--next"
+            data-gallery-next
             type="button"
             aria-label="Next image"
           >
@@ -132,9 +136,16 @@
           </button>
         </div>
 
+        <p class="visually-hidden" aria-live="polite" data-gallery-status></p>
+
         <ul class="gallery__thumbs">
           <li>
-            <button class="gallery__thumb" type="button" aria-current="true">
+            <button
+              class="gallery__thumb"
+              type="button"
+              data-gallery-thumb="./images/image-product-1.jpg"
+              aria-current="true"
+            >
               <img
                 src="./images/image-product-1-thumbnail.jpg"
                 alt="Show image 1"
@@ -144,7 +155,11 @@
             </button>
           </li>
           <li>
-            <button class="gallery__thumb" type="button">
+            <button
+              class="gallery__thumb"
+              type="button"
+              data-gallery-thumb="./images/image-product-2.jpg"
+            >
               <img
                 src="./images/image-product-2-thumbnail.jpg"
                 alt="Show image 2"
@@ -154,7 +169,11 @@
             </button>
           </li>
           <li>
-            <button class="gallery__thumb" type="button">
+            <button
+              class="gallery__thumb"
+              type="button"
+              data-gallery-thumb="./images/image-product-3.jpg"
+            >
               <img
                 src="./images/image-product-3-thumbnail.jpg"
                 alt="Show image 3"
@@ -164,7 +183,11 @@
             </button>
           </li>
           <li>
-            <button class="gallery__thumb" type="button">
+            <button
+              class="gallery__thumb"
+              type="button"
+              data-gallery-thumb="./images/image-product-4.jpg"
+            >
               <img
                 src="./images/image-product-4-thumbnail.jpg"
                 alt="Show image 4"
