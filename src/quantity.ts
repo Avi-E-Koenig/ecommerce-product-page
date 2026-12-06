@@ -1,5 +1,6 @@
 // Quantity stepper: −/+ buttons around an <output>. An <output> has the
-// implicit status role, so screen readers announce the new value.
+// implicit status role, so screen readers announce the new value. The
+// number is written as the output's text, the one thing it displays.
 
 const MIN = 0;
 const MAX = 99;
@@ -13,11 +14,11 @@ export function createQuantity(
   increase: HTMLButtonElement,
   output: HTMLOutputElement,
 ): Quantity {
-  let value = Number(output.value) || 0;
+  let value = Number(output.textContent) || 0;
 
   function set(next: number): void {
     value = Math.min(MAX, Math.max(MIN, next));
-    output.value = String(value);
+    output.textContent = String(value);
   }
 
   decrease.addEventListener("click", () => set(value - 1));
