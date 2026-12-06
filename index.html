@@ -49,7 +49,7 @@
         </nav>
 
         <div class="site-header__actions">
-          <button class="cart-toggle" type="button">
+          <button class="cart-toggle" type="button" data-cart-toggle>
             <svg
               class="cart-toggle__icon"
               width="22"
@@ -63,7 +63,13 @@
                 fill="currentColor"
               />
             </svg>
-            <span class="visually-hidden">Cart</span>
+            <span
+              class="cart-toggle__badge"
+              aria-hidden="true"
+              data-cart-badge
+              hidden
+            ></span>
+            <span class="visually-hidden" data-cart-label>Cart</span>
           </button>
           <a class="avatar" href="#">
             <img
@@ -249,7 +255,7 @@
               <img src="./images/icon-plus.svg" alt="" width="12" height="12" />
             </button>
           </div>
-          <button class="add-to-cart" type="button">
+          <button class="add-to-cart" type="button" data-add-to-cart>
             <svg
               class="add-to-cart__icon"
               width="18"
@@ -266,6 +272,7 @@
             Add to cart
           </button>
         </div>
+        <p class="visually-hidden" role="status" data-cart-status></p>
       </section>
     </main>
 

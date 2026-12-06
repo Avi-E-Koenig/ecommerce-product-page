@@ -1,3 +1,4 @@
+import { createCart } from "./cart.js";
 import { createGallery } from "./gallery.js";
 import { initLightbox } from "./lightbox.js";
 import { createQuantity } from "./quantity.js";
@@ -20,8 +21,19 @@ initLightbox(
   desktop,
 );
 
-createQuantity(
+const quantity = createQuantity(
   requireElement<HTMLButtonElement>("[data-quantity-decrease]"),
   requireElement<HTMLButtonElement>("[data-quantity-increase]"),
   requireElement<HTMLOutputElement>("[data-quantity-value]"),
+);
+
+const cart = createCart({
+  badge: requireElement<HTMLElement>("[data-cart-badge]"),
+  label: requireElement<HTMLElement>("[data-cart-label]"),
+  status: requireElement<HTMLElement>("[data-cart-status]"),
+});
+
+requireElement<HTMLButtonElement>("[data-add-to-cart]").addEventListener(
+  "click",
+  () => cart.add(quantity.value),
 );
