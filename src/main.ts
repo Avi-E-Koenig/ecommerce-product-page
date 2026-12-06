@@ -1,6 +1,7 @@
 import { createCart } from "./cart.js";
 import { createGallery } from "./gallery.js";
 import { initLightbox } from "./lightbox.js";
+import { initMenu } from "./menu.js";
 import { createQuantity } from "./quantity.js";
 
 function requireElement<T extends Element>(selector: string): T {
@@ -18,6 +19,12 @@ initLightbox(
   requireElement<HTMLButtonElement>("[data-lightbox-open]"),
   gallery,
   createGallery(lightboxDialog),
+  desktop,
+);
+
+initMenu(
+  requireElement<HTMLDialogElement>("[data-menu]"),
+  requireElement<HTMLButtonElement>("[data-menu-open]"),
   desktop,
 );
 

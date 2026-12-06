@@ -1,0 +1,53 @@
+@use "tokens" as *;
+
+// Mobile and tablet menu (Figma "Mobile Menu" / "Tablet Menu"): a white
+// panel on the left over a 75% black backdrop. 250px wide with 24px padding
+// on mobile; 301px with the content at x=80, y=48 on tablet.
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  margin-right: 1rem;
+
+  @media (min-width: $desktop) {
+    display: none;
+  }
+}
+
+.menu {
+  width: 15.625rem;
+  max-width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  background-color: $white;
+
+  @media (min-width: $tablet) {
+    width: 18.8125rem;
+    padding: 3rem 1.5rem 1.5rem 5rem;
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 0.75);
+  }
+}
+
+.menu__close {
+  display: grid;
+  place-items: center;
+  color: $grey-500;
+}
+
+.menu__list {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.menu__link {
+  font-size: 1.125rem;
+  font-weight: $bold;
+  line-height: 1.4444; // 26px
+  color: $grey-950;
+}
