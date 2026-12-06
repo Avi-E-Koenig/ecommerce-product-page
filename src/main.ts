@@ -1,5 +1,6 @@
 import { createGallery } from "./gallery.js";
 import { initLightbox } from "./lightbox.js";
+import { createQuantity } from "./quantity.js";
 
 function requireElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -17,4 +18,10 @@ initLightbox(
   gallery,
   createGallery(lightboxDialog),
   desktop,
+);
+
+createQuantity(
+  requireElement<HTMLButtonElement>("[data-quantity-decrease]"),
+  requireElement<HTMLButtonElement>("[data-quantity-increase]"),
+  requireElement<HTMLOutputElement>("[data-quantity-value]"),
 );

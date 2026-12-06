@@ -230,19 +230,21 @@
         </div>
 
         <div class="purchase">
-          <div class="quantity">
+          <div class="quantity" role="group" aria-label="Quantity">
             <button
               class="quantity__button"
               type="button"
               aria-label="Decrease quantity"
+              data-quantity-decrease
             >
               <img src="./images/icon-minus.svg" alt="" width="12" height="4" />
             </button>
-            <output class="quantity__value">0</output>
+            <output class="quantity__value" data-quantity-value>0</output>
             <button
               class="quantity__button"
               type="button"
               aria-label="Increase quantity"
+              data-quantity-increase
             >
               <img src="./images/icon-plus.svg" alt="" width="12" height="12" />
             </button>
