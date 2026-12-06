@@ -22,7 +22,7 @@ This is a solution to the [E-commerce product page challenge on Frontend Mentor]
 
 ## Overview
 
-A sneaker product page with an image gallery, a desktop lightbox, a quantity picker and a cart. Built as part of Frontend Mentor's Introduction to web accessibility path and reviewed against WCAG 2.2 AA, with known exceptions where the design's own colours fall short (see [Accessibility trade-offs](#accessibility-trade-offs)).
+A sneaker product page with an image gallery, a lightbox, a quantity picker and a cart. Built as part of Frontend Mentor's Introduction to web accessibility path and reviewed against WCAG 2.2 AA, with known exceptions where the design's own colours fall short (see [Accessibility trade-offs](#accessibility-trade-offs)).
 
 ### The challenge
 
@@ -45,7 +45,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My solutions on Frontend Mentor](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [E-commerce product page on Frontend Mentor](https://www.frontendmentor.io/solutions/e-commerce-product-page-dialog-lightbox-disclosure-cart-sass-ts-9DILg-Umxx)
 - Repository URL: [github.com/Avi-E-Koenig/ecommerce-product-page](https://github.com/Avi-E-Koenig/ecommerce-product-page)
 - Live Site URL: [avi-e-koenig.github.io/ecommerce-product-page](https://avi-e-koenig.github.io/ecommerce-product-page/)
 
@@ -76,7 +76,7 @@ npm run serve
 ### Decisions the design left open
 
 - **Three layouts:** a full-width photo with arrows on phones (375px design), one 608px column on tablets (768px, from the Figma tablet frame), and gallery beside details from 1024px (64em). Between 1024px and the 1440px design, the 128px gap between them shrinks first.
-- **The lightbox is desktop only,** as in the design. The button that opens it is laid over the main image and is `display: none` on smaller screens, so phones get no button that does nothing. An open lightbox closes if the window shrinks to the tablet layout.
+- **The lightbox opens on every screen size.** The design only draws it on desktop, but the brief asks for it from the large image, and my first version (desktop only) left phone users without it. On smaller screens the image shrinks to fit (`min(550px, 100vw − 48px, 100svh − 13rem)`) and the arrows move inside it. The button that opens it is laid over the main image; the mobile arrows come later in the HTML, so they sit on top and still work.
 - **The lightbox and the page share the image.** The lightbox opens on the image the page shows, and when it closes the page shows the last image you looked at.
 - **The cart is a disclosure, not a dialog.** The panel is a small popover with one item and one button, so it doesn't trap focus: the cart button toggles `aria-expanded`, the panel comes next in the tab order, and Esc or a click outside closes it.
 - **Add to cart adds to what is already there and keeps the picker's value,** as in the design's filled-cart frame (picker 3, cart 3). At 0 it does nothing visible and the screen reader hears "Choose a quantity first". I kept it enabled, because a disabled button can't be focused and gives no reason.
@@ -122,7 +122,7 @@ dialog.addEventListener("close", () => page.show(lightbox.index, false));
 
 ### Accessibility checks
 
-- Keyboard and mouse, scripted, 69 checks in each of Chromium, Firefox and WebKit: the gallery arrows and thumbnails, the lightbox (focus in, Esc, close button, backdrop click, focus back to the opener), the quantity and add-to-cart messages, the cart panel at three widths (open, Esc, outside click, remove → focus on the heading), and the menu at two widths.
+- Keyboard and mouse, scripted, 76 checks in each of Chromium, Firefox and WebKit: the gallery arrows and thumbnails, the lightbox on desktop and on a phone (focus in, Esc, close button, backdrop click, focus back to the opener), the quantity and add-to-cart messages, the cart panel at three widths (open, Esc, outside click, remove → focus on the heading), and the menu at two widths, including `aria-expanded` on its button.
 - axe-core (WCAG 2.2 A/AA and best practices) at 1440px and 375px, and with the lightbox, the cart and the menu open: no violations.
 - html-validate: no errors.
 - A sweep from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text: no overflow.
