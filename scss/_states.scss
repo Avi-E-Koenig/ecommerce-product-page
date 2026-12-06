@@ -1,0 +1,140 @@
+@use "tokens" as *;
+
+// Hover states from the Figma "Active" frames; keyboard focus gets the same
+// change plus a ring. The ring is dark with a white band inside it, so it
+// stays visible (3:1, 1.4.11) on white, on the product photos and on the
+// dark backdrops. Orange (2.54:1 on white) would fail as a focus ring.
+
+:focus-visible {
+  outline: 2px solid $grey-950;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px $white;
+}
+
+// Desktop nav: dark text and a 4px orange bar sitting on the header rule
+// (12px from the link to the bottom of the 50px row, then 32px + 1px rule).
+.site-nav__link {
+  position: relative;
+  transition: color 150ms ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2.8125rem;
+    height: 0.25rem;
+    background-color: $orange-500;
+    scale: 1 0;
+    transform-origin: bottom;
+    transition: scale 150ms ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $grey-950;
+
+    &::after {
+      scale: 1;
+    }
+  }
+}
+
+// Menu links are already dark: the same orange bar, as an underline
+.menu__link {
+  text-decoration: underline 0.25rem transparent;
+  text-underline-offset: 0.375rem;
+  transition: text-decoration-color 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: $orange-500;
+  }
+}
+
+.cart-toggle,
+.menu__close,
+.cart__remove {
+  transition: color 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $grey-950;
+  }
+}
+
+.avatar {
+  transition: box-shadow 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 0 0 2px $orange-500;
+  }
+}
+
+// The design shows no hover for the logo and the menu button; the brief
+// asks for hover on every interactive element, so they fade slightly.
+.site-header__logo,
+.menu-toggle,
+.quantity__button {
+  transition: opacity 150ms ease;
+
+  &:hover {
+    opacity: 0.6;
+  }
+}
+
+.gallery__arrow,
+.lightbox__close {
+  transition: color 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $orange-500;
+  }
+}
+
+// Unselected thumbnails get the lighter overlay (white 50%)
+.gallery__thumb:not([aria-current="true"]) {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgb(255 255 255 / 0.5);
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+  }
+}
+
+.add-to-cart,
+.cart__checkout {
+  transition: background-color 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $orange-300;
+  }
+}
+
+.add-to-cart:focus-visible {
+  box-shadow:
+    0 0 0 2px $white,
+    0 1.25rem 1.5625rem rgb(255 126 27 / 0.25);
+}
+
+.attribution a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
