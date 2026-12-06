@@ -1,10 +1,11 @@
 @use "tokens" as *;
 
-// Desktop lightbox (Figma "Desktop - Lightbox"): close button, 550px image,
-// 56px arrows half over its edges, then the thumbnails. The image shrinks on
-// short windows so the whole box stays on screen.
+// Lightbox (Figma "Desktop - Lightbox"): close button, 550px image, 56px
+// arrows half over its edges, then the thumbnails. The design only draws it
+// on desktop; on smaller or shorter windows the image shrinks to fit, and
+// below the tablet layout the arrows move inside the image.
 .lightbox {
-  --size: min(34.375rem, 100svh - 13rem);
+  --size: min(34.375rem, 100vw - 3rem, 100svh - 13rem);
 
   width: var(--size);
   max-width: none;
@@ -55,17 +56,25 @@
   height: 3.5rem;
 
   &.gallery__arrow--prev {
-    left: -1.75rem;
+    left: 1rem;
+
+    @media (min-width: $tablet) {
+      left: -1.75rem;
+    }
   }
 
   &.gallery__arrow--next {
-    right: -1.75rem;
+    right: 1rem;
+
+    @media (min-width: $tablet) {
+      right: -1.75rem;
+    }
   }
 }
 
 .lightbox__thumbs {
   display: grid;
-  grid-template-columns: repeat(4, 5.5rem);
-  gap: 2rem;
+  grid-template-columns: repeat(4, minmax(0, 5.5rem));
+  gap: clamp(0.75rem, 4vw, 2rem);
   margin-top: 2.5rem;
 }

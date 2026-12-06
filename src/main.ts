@@ -19,7 +19,6 @@ initLightbox(
   requireElement<HTMLButtonElement>("[data-lightbox-open]"),
   gallery,
   createGallery(lightboxDialog),
-  desktop,
 );
 
 initMenu(

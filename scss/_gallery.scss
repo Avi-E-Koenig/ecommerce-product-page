@@ -4,15 +4,13 @@
   position: relative;
 }
 
-// Desktop only: a button laid over the image opens the lightbox. Hidden
-// (and so out of the tab order) on smaller screens, which have no lightbox.
+// A button laid over the image opens the lightbox. The arrows come later
+// in the DOM, so they stay on top of it and keep working on their own.
 .gallery__open {
-  display: none;
+  position: absolute;
+  inset: 0;
 
-  @media (min-width: $desktop) {
-    display: block;
-    position: absolute;
-    inset: 0;
+  @media (min-width: $tablet) {
     border-radius: $radius-lg;
   }
 }
