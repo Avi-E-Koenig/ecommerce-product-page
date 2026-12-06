@@ -4,7 +4,7 @@
 
 export interface Gallery {
   readonly index: number;
-  show(index: number): void;
+  show(index: number, announce?: boolean): void;
 }
 
 function find<T extends Element>(root: ParentNode, selector: string): T {
