@@ -58,7 +58,7 @@ Colours, type, spacing and the hover states come from the Figma file. Positions 
 - Semantic HTML5: a `<header>` with the main `<nav>`, the gallery and the product details as labelled `<section>`s, real `<button>`s for every action, `<output>` for the quantity
 - CSS Grid and Flexbox, mobile first, with `em` breakpoints so the layout follows the user's text size
 - Sass (modules and tokens)
-- Strict TypeScript, one small module per feature: gallery, lightbox, menu, quantity, cart
+- Strict TypeScript, one small module per feature: gallery, lightbox, menu, quantity, cart. Compiler options live in [`tsconfig.json`](./tsconfig.json) (strict, ES2022 modules, `src/` → `build/js/`), which `npm run build` uses through `tsc -p tsconfig.json`
 - Two native `<dialog>`s opened with `showModal()` (lightbox and menu) and one disclosure (cart)
 - Kumbh Sans, self-hosted (variable weight, latin subset, SIL Open Font License)
 - GitHub Actions to build and deploy to GitHub Pages
