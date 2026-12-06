@@ -6,7 +6,7 @@
 .menu-toggle {
   display: grid;
   place-items: center;
-  margin-right: 1rem;
+  margin-right: 16px;
 
   @media (min-width: $desktop) {
     display: none;

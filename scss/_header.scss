@@ -4,7 +4,9 @@
 // Tablet and up: the rule sits inside the content column.
 .site-header {
   position: relative;
-  padding: 1.1875rem 1.5rem 1.5rem; // 19px top, 24px under the row
+  // px, not rem: icons and spacing don't need to grow with the text size,
+  // and the row has to fit 320px at 200% text
+  padding: 19px 24px 24px;
   border-bottom: 1px solid $grey-100;
 
   @media (min-width: $tablet) {
@@ -49,10 +51,10 @@
 .site-header__actions {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 24px;
 
   @media (min-width: $tablet) {
-    gap: 3rem;
+    gap: 48px;
   }
 }
 
@@ -68,12 +70,12 @@
   border-radius: 50%;
 
   img {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 24px;
+    height: 24px;
 
     @media (min-width: $tablet) {
-      width: 3.125rem;
-      height: 3.125rem;
+      width: 50px;
+      height: 50px;
     }
   }
 }

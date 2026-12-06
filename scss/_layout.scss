@@ -6,6 +6,7 @@
 .product {
   flex-grow: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 1.5rem;
   padding-bottom: 5.5rem;
