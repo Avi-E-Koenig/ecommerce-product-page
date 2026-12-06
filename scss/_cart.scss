@@ -1,0 +1,96 @@
+@use "tokens" as *;
+
+// Cart panel (Figma "Basket Empty / Filled"): 360px wide, 256px tall.
+// Mobile: centred under the header. Tablet and up: hangs from the header's
+// right side, up to 76px past the content column but never off screen.
+.cart {
+  position: absolute;
+  z-index: 1;
+  top: 4.75rem; // 76px
+  left: 0.5rem;
+  right: 0.5rem;
+  max-width: 22.5rem;
+  margin-inline: auto;
+  padding-top: 1.5rem;
+  border-radius: $radius-md;
+  background-color: $white;
+  box-shadow: 0 1.25rem 1.5625rem rgb(29 32 38 / 0.1);
+
+  @media (min-width: $tablet) {
+    top: 5.875rem; // 94px
+    left: auto;
+    right: calc(-1 * min(4.75rem, (100vw - 100%) / 2 - 0.5rem));
+    width: 22.5rem;
+    margin: 0;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.cart__title {
+  padding-inline: 1.5rem;
+  font-size: 1rem;
+  color: $grey-950;
+}
+
+.cart__body {
+  display: grid;
+  min-height: 11.375rem; // 256px panel minus the title
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-top: 1px solid $grey-100;
+}
+
+.cart__empty {
+  place-self: center;
+  font-weight: $bold;
+}
+
+.cart__filled {
+  display: grid;
+  gap: 1.5rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.cart__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cart__thumb {
+  flex-shrink: 0;
+  border-radius: 0.25rem;
+}
+
+.cart__item-text {
+  flex-grow: 1;
+}
+
+.cart__line-total {
+  margin-left: 0.25rem;
+  color: $grey-950;
+}
+
+.cart__remove {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  // 24×24 hit area (2.5.8) around the 14×16 icon without moving the layout
+  padding: 0.25rem 0.3125rem;
+  margin: -0.25rem -0.3125rem;
+  color: #c3cad9; // the starter icon's own colour
+}
+
+.cart__checkout {
+  height: 3.5rem;
+  border-radius: $radius-md;
+  background-color: $orange-500;
+  color: $grey-950;
+  font-weight: $bold;
+}

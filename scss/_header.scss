@@ -3,6 +3,7 @@
 // Mobile: 24px side padding, rule spans the full width.
 // Tablet and up: the rule sits inside the content column.
 .site-header {
+  position: relative;
   padding: 1.1875rem 1.5rem 1.5rem; // 19px top, 24px under the row
   border-bottom: 1px solid $grey-100;
 

@@ -28,9 +28,18 @@ const quantity = createQuantity(
 );
 
 const cart = createCart({
+  toggle: requireElement<HTMLButtonElement>("[data-cart-toggle]"),
   badge: requireElement<HTMLElement>("[data-cart-badge]"),
   label: requireElement<HTMLElement>("[data-cart-label]"),
   status: requireElement<HTMLElement>("[data-cart-status]"),
+  panel: requireElement<HTMLElement>("[data-cart-panel]"),
+  title: requireElement<HTMLElement>("[data-cart-title]"),
+  empty: requireElement<HTMLElement>("[data-cart-empty]"),
+  filled: requireElement<HTMLElement>("[data-cart-filled]"),
+  quantity: requireElement<HTMLElement>("[data-cart-quantity]"),
+  total: requireElement<HTMLElement>("[data-cart-total]"),
+  remove: requireElement<HTMLButtonElement>("[data-cart-remove]"),
+  checkout: requireElement<HTMLButtonElement>("[data-cart-checkout]"),
 });
 
 requireElement<HTMLButtonElement>("[data-add-to-cart]").addEventListener(
