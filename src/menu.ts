@@ -10,7 +10,14 @@ export function initMenu(
   opener: HTMLButtonElement,
   desktop: MediaQueryList,
 ): void {
-  opener.addEventListener("click", () => dialog.showModal());
+  // aria-expanded tells screen readers on the button whether the menu is open
+  opener.addEventListener("click", () => {
+    dialog.showModal();
+    opener.setAttribute("aria-expanded", "true");
+  });
+  dialog.addEventListener("close", () =>
+    opener.setAttribute("aria-expanded", "false"),
+  );
 
   closeOnBackdropClick(dialog);
 
