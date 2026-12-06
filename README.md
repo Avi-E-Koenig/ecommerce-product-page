@@ -1,22 +1,32 @@
-# Frontend Mentor - E-commerce product page
+# Frontend Mentor - E-commerce product page solution
 
-![Design preview for the E-commerce product page coding challenge](./design/desktop-preview.jpg)
+This is a solution to the [E-commerce product page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/ecommerce-product-page-UPsZ9MJp6). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [Accessibility trade-offs](#accessibility-trade-offs)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Accessibility checks](#accessibility-checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a good understanding of HTML, CSS and JavaScript.**
+A sneaker product page with an image gallery, a desktop lightbox, a quantity picker and a cart. Built as part of Frontend Mentor's Introduction to web accessibility path and reviewed against WCAG 2.2 AA, with known exceptions where the design's own colours fall short (see [Accessibility trade-offs](#accessibility-trade-offs)).
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this e-commerce product page and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the site depending on their device's screen size
 - See hover states for all interactive elements on the page
@@ -25,85 +35,111 @@ Your users should be able to:
 - Add items to the cart
 - View the cart and remove items from it
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The page at 1440px: the cart panel is open under the header with three pairs for $375.00 and a Checkout button, the second thumbnail is hovered, and the badge on the cart icon shows 3](./screenshots/desktop-cart.jpg)
 
-## Where to find everything
+![The lightbox at 1440px: a large second product image over a dimmed page, with a close button, previous and next arrows, and four thumbnails below with the second one selected](./screenshots/desktop-lightbox.jpg)
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+<img src="./screenshots/mobile-cart-empty.jpg" alt="The page on a 375px phone with the cart panel open over the product photo, saying Your cart is empty." width="375">
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`.
+### Links
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+- Solution URL: [My solutions on Frontend Mentor](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/ecommerce-product-page](https://github.com/Avi-E-Koenig/ecommerce-product-page)
+- Live Site URL: [avi-e-koenig.github.io/ecommerce-product-page](https://avi-e-koenig.github.io/ecommerce-product-page/)
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+## My process
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+Colours, type, spacing and the hover states come from the Figma file. Positions were compared with the Figma frames at 375px, 768px and 1440px, including the lightbox, both cart states and both menus.
 
-## Using AI coding assistants
+### Built with
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+- Semantic HTML5: a `<header>` with the main `<nav>`, the gallery and the product details as labelled `<section>`s, real `<button>`s for every action, `<output>` for the quantity
+- CSS Grid and Flexbox, mobile first, with `em` breakpoints so the layout follows the user's text size
+- Sass (modules and tokens)
+- Strict TypeScript, one small module per feature: gallery, lightbox, menu, quantity, cart
+- Two native `<dialog>`s opened with `showModal()` (lightbox and menu) and one disclosure (cart)
+- Kumbh Sans, self-hosted (variable weight, latin subset, SIL Open Font License)
+- GitHub Actions to build and deploy to GitHub Pages
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### Running it locally
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+The compiled CSS and JS go to `build/`. Browsers block ES modules on `file://`, so it needs a local server:
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+```bash
+npm ci
+npm run build
+npm run serve
+```
 
-## Building your project
+### Decisions the design left open
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+- **Three layouts:** a full-width photo with arrows on phones (375px design), one 608px column on tablets (768px, from the Figma tablet frame), and gallery beside details from 1024px (64em). Between 1024px and the 1440px design, the 128px gap between them shrinks first.
+- **The lightbox is desktop only,** as in the design. The button that opens it is laid over the main image and is `display: none` on smaller screens, so phones get no button that does nothing. An open lightbox closes if the window shrinks to the tablet layout.
+- **The lightbox and the page share the image.** The lightbox opens on the image the page shows, and when it closes the page shows the last image you looked at.
+- **The cart is a disclosure, not a dialog.** The panel is a small popover with one item and one button, so it doesn't trap focus: the cart button toggles `aria-expanded`, the panel comes next in the tab order, and Esc or a click outside closes it.
+- **Add to cart adds to what is already there and keeps the picker's value,** as in the design's filled-cart frame (picker 3, cart 3). At 0 it does nothing visible and the screen reader hears "Choose a quantity first". I kept it enabled, because a disabled button can't be focused and gives no reason.
+- **Removing the item** would leave focus on a button that just disappeared, so focus moves to the cart's heading and the screen reader hears that the cart is empty.
+- **Checkout** isn't part of the brief. It says so to screen readers instead of silently doing nothing.
+- **Added: a focus ring** on every link and button: dark, with a white band inside it, so it shows on white, on the photos and on the dimmed backdrops. The design only shows hover states.
+- **Added: hover where the design has none:** the logo, menu button and −/+ buttons fade, and the menu links get the nav's orange bar as an underline.
+- **The avatar is a placeholder link** ("Your account"), like the nav links: the design gives it a hover ring, so it reads as something you can click.
+- **Hidden text for prices:** "Price: $125.00", "50% off", "Original price: $250.00", and "times" in the cart line, so they make sense read aloud.
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### Accessibility trade-offs
 
-## Deploying your project
+These are the design's own colours, kept as designed. In each case the information or state is also given another way.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+- **Cart count badge: white on orange is 2.54:1,** under the 4.5:1 that WCAG 1.4.3 Contrast (Minimum) asks for 10px text. The count is also in the cart button's accessible name ("Cart, 3 items").
+- **The −/+ icons are 2.39:1** (orange on the light grey stepper), under the 3:1 that 1.4.11 Non-text Contrast asks for. The buttons are named "Decrease quantity" and "Increase quantity".
+- **The selected thumbnail's orange ring is 2.54:1** on white (1.4.11). The selected thumbnail also gets a white veil, and `aria-current="true"` tells assistive technology which one it is.
+- **The remove (bin) icon is 1.64:1** on white (1.4.11). It darkens on hover and focus, and its name says what it does.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+### What I learned
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**One gallery function, two galleries.** `createGallery(root)` finds its image, arrows and thumbnails inside the element it's given, so the page and the lightbox are two calls with no shared state. It returns the current index and a `show()` method, which is all the lightbox needs to open on the right image and hand it back:
 
-## Create a custom `README.md`
+```ts
+opener.addEventListener("click", () => {
+  lightbox.show(page.index, false);
+  dialog.showModal();
+});
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+dialog.addEventListener("close", () => page.show(lightbox.index, false));
+```
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+**Changing an image's `src` is silent.** A screen reader doesn't announce it, so the gallery updates the image's `alt` and writes "Image 2 of 4" into a polite live region.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+**A status region ignores repeated text.** Clicking Add to cart twice at 0 writes "Choose a quantity first" twice, and the second time nothing changes, so nothing is announced. The cart clears the region first and writes the message a moment later.
 
-## Submitting your solution
+**Some layout is not text.** At a 32px default font, rem-based icon spacing and the photo height doubled and pushed the header past a 320px screen. The icons, the gaps between them and the photo are in px now; everything that holds text stays in rem.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+### What tripped me up
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+- **The disappearing remove button.** After the item is removed, the button is hidden, and browsers send focus back to the top of the page. Moving focus to the panel heading (`tabindex="-1"`) keeps keyboard users in the cart.
+- **The dialog's `close` event fires a moment after Esc,** not right away. My first test checked the page image before the event had run.
 
-## Sharing your solution
+### Accessibility checks
 
-There are multiple places you can share your solution:
+- Keyboard and mouse, scripted, 69 checks in each of Chromium, Firefox and WebKit: the gallery arrows and thumbnails, the lightbox (focus in, Esc, close button, backdrop click, focus back to the opener), the quantity and add-to-cart messages, the cart panel at three widths (open, Esc, outside click, remove → focus on the heading), and the menu at two widths.
+- axe-core (WCAG 2.2 A/AA and best practices) at 1440px and 375px, and with the lightbox, the cart and the menu open: no violations.
+- html-validate: no errors.
+- A sweep from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text: no overflow.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### Continued development
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+- Test with a real screen reader (NVDA and VoiceOver), not only in scripted checks.
+- Swipe between images on touch screens.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### AI Collaboration
 
-## Got feedback for us?
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+- I chose the stack and the patterns: a modal `<dialog>` for the lightbox and the menu, a disclosure for the cart, −/+ buttons around an `<output>`, and how Add to cart behaves. Claude imported the Figma file, read the values from it, and drafted the markup, Sass, TypeScript and this README.
+- Scripted checks compared the build with the Figma frames, ran every interaction by keyboard and mouse in three browser engines, ran axe-core in each state, and swept screen sizes, zoom and text size.
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+## Author
 
-**Have fun building!** 🚀
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
