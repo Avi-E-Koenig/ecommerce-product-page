@@ -16,6 +16,10 @@ export interface CartElements {
   badge: HTMLElement;
   label: HTMLElement;
   status: HTMLElement;
+  /** Visible hint under the purchase row, for "nothing happened" errors. */
+  hint: HTMLElement;
+  /** Visible hint under the checkout button. */
+  checkoutHint: HTMLElement;
   panel: HTMLElement;
   title: HTMLElement;
   empty: HTMLElement;
@@ -29,6 +33,8 @@ export interface CartElements {
 export interface Cart {
   readonly count: number;
   add(quantity: number): void;
+  /** Clears the purchase-row hint, e.g. once the quantity changes. */
+  clearHint(): void;
 }
 
 const items = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
@@ -36,7 +42,7 @@ const items = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
 export function createCart(el: CartElements): Cart {
   let count = 0;
   let open = false;
-  let announceTimer = 0;
+  const timers = new Map<HTMLElement, number>();
 
   function render(): void {
     el.badge.hidden = count === 0;
@@ -50,25 +56,37 @@ export function createCart(el: CartElements): Cart {
 
   // Clear first, then write after a beat: a status region that gets the same
   // text twice in a row (two identical adds) is otherwise not re-announced.
-  function announce(message: string): void {
-    el.status.textContent = "";
-    window.clearTimeout(announceTimer);
-    announceTimer = window.setTimeout(() => {
-      el.status.textContent = message;
-    }, 100);
+  // Successes go to the hidden status (the badge already shows them); errors
+  // go to a visible hint, so a sighted user also sees why nothing happened.
+  function announce(message: string, region = el.status): void {
+    region.textContent = "";
+    window.clearTimeout(timers.get(region));
+    timers.set(
+      region,
+      window.setTimeout(() => {
+        region.textContent = message;
+      }, 100),
+    );
+  }
+
+  function clear(region: HTMLElement): void {
+    window.clearTimeout(timers.get(region));
+    region.textContent = "";
   }
 
   function setOpen(next: boolean): void {
     open = next;
     el.panel.hidden = !open;
     el.toggle.setAttribute("aria-expanded", String(open));
+    if (!open) clear(el.checkoutHint);
   }
 
   function add(quantity: number): void {
     if (quantity === 0) {
-      announce("Choose a quantity first");
+      announce("Choose a quantity first", el.hint);
       return;
     }
+    clear(el.hint);
     count += quantity;
     render();
     announce(`${quantity} added, ${items(count)} in cart`);
@@ -105,7 +123,7 @@ export function createCart(el: CartElements): Cart {
 
   // There is no checkout in this challenge; say so instead of doing nothing.
   el.checkout.addEventListener("click", () =>
-    announce("Checkout is not part of this demo."),
+    announce("Checkout is not part of this demo.", el.checkoutHint),
   );
 
   render();
@@ -115,5 +133,6 @@ export function createCart(el: CartElements): Cart {
       return count;
     },
     add,
+    clearHint: () => clear(el.hint),
   };
 }

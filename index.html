@@ -183,6 +183,7 @@
                 <button class="cart__checkout" type="button" data-cart-checkout>
                   Checkout
                 </button>
+                <p class="cart__hint" role="status" data-checkout-hint></p>
               </div>
             </div>
           </section>
@@ -371,7 +372,12 @@
               <img src="./images/icon-plus.svg" alt="" width="12" height="12" />
             </button>
           </div>
-          <button class="add-to-cart" type="button" data-add-to-cart>
+          <button
+            class="add-to-cart"
+            type="button"
+            aria-describedby="cart-hint"
+            data-add-to-cart
+          >
             <svg
               class="add-to-cart__icon"
               width="18"
@@ -388,6 +394,12 @@
             Add to cart
           </button>
         </div>
+        <p
+          class="purchase__hint"
+          id="cart-hint"
+          role="status"
+          data-cart-hint
+        ></p>
         <p class="visually-hidden" role="status" data-cart-status></p>
       </section>
     </main>

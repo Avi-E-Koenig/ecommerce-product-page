@@ -118,6 +118,17 @@
   }
 }
 
+// Visible reason when "Add to cart" does nothing (quantity 0). Empty, it
+// takes no space; it is never display: none, so it stays a live region.
+.purchase__hint {
+  font-size: 0.875rem;
+  color: $grey-500;
+
+  &:not(:empty) {
+    margin-top: 1rem;
+  }
+}
+
 .quantity {
   display: grid;
   grid-template-columns: auto 1fr auto;

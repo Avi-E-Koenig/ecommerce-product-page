@@ -87,6 +87,16 @@
   color: #c3cad9; // the starter icon's own colour
 }
 
+.cart__hint {
+  font-size: 0.875rem;
+  color: $grey-500;
+  text-align: center;
+
+  &:empty {
+    margin-top: -1.5rem; // cancel the grid gap while there is nothing to show
+  }
+}
+
 .cart__checkout {
   height: 3.5rem;
   border-radius: $radius-md;
