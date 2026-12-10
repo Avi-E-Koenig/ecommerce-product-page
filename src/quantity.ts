@@ -13,12 +13,14 @@ export function createQuantity(
   decrease: HTMLButtonElement,
   increase: HTMLButtonElement,
   output: HTMLOutputElement,
+  onChange: (value: number) => void = () => {},
 ): Quantity {
   let value = Number(output.textContent) || 0;
 
   function set(next: number): void {
     value = Math.min(MAX, Math.max(MIN, next));
     output.textContent = String(value);
+    onChange(value);
   }
 
   decrease.addEventListener("click", () => set(value - 1));
